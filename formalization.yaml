@@ -42,7 +42,7 @@ sources:
     id: "https://arxiv.org/abs/math/0505625"
     type: "paper"
     location: "Bulletin of the Venezuelan Academy of Sciences (1964); English translation on arXiv"
-    relationship: "background"
+    relationship: "adapts"
     note: >-
       Proves the non-ergodic form, the integral of the return time over E equals the measure of
       the smallest invariant set containing E, for invertible measure-preserving maps of a finite
