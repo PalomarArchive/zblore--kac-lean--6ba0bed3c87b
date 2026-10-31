@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "kac-lean"
+  description: >-
+    A machine-checked proof of Kac's return-time formula. For a measure-preserving map f and a
+    measurable set A, the integral over A of the first return time to A equals the measure of the
+    points whose orbit ever meets A. The return time is valued in the extended naturals, infinite
+    for a point that never returns, and with that convention the formula holds for every measure,
+    with no finiteness, sigma-finiteness, conservativity or ergodicity assumption. For an ergodic
+    map of a probability space and mu(A) > 0 the integral is 1, so the mean return time to A,
+    starting in A, is 1 / mu(A).
+  authors:
+    - name: "Zayn Blore"
+      orcid: "0009-0009-8447-7247"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Zayn Blore"
+      orcid: "0009-0009-8447-7247"
+
+classification:
+  arxiv: ["math.DS"]
+  msc2020: ["37A05", "37A40", "28D05"]
+
+sources:
+  - title: "On the notion of recurrence in discrete stochastic processes"
+    authors:
+      - "M. Kac"
+    id: "https://doi.org/10.1090/S0002-9904-1947-08927-8"
+    type: "paper"
+    location: "Bulletin of the American Mathematical Society 53 (1947), no. 10, 1002-1010"
+    relationship: "independently-proves"
+    note: >-
+      The source of the formula that the mean return time to a set of positive measure is the
+      reciprocal of its measure. This repository proves it, and the non-ergodic integral form, by
+      a different route: preimages and first-hitting sets, without the Kakutani tower.
+    author_endorsement: "n/a"
+  - title: "On the spatial mean of the Poincaré cycle"
+    authors:
+      - "Luis Báez-Duarte"
+    id: "https://arxiv.org/abs/math/0505625"
+    type: "paper"
+    location: "Bulletin of the Venezuelan Academy of Sciences (1964); English translation on arXiv"
+    relationship: "background"
+    note: >-
+      Proves the non-ergodic form, the integral of the return time over E equals the measure of
+      the smallest invariant set containing E, for invertible measure-preserving maps of a finite
+      measure space. His return time may also be infinite. The general statement here needs neither
+      invertibility nor a finite measure.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://www.isa-afp.org/entries/Ergodic_Theory.html"
+    relationship: "independent"
+    note: >-
+      Sébastien Gouëzel, Ergodic Theory, Archive of Formal Proofs (Isabelle), 1 December 2015,
+      with contributions from Manuel Eberl. Theory Recurrence proves kac_formula_nonergodic for
+      conservative measure-preserving maps in a sigma-finite setting, with a natural-valued return
+      time that is 0 off the recurrent subset; theory Ergodicity proves kac_formula in the ergodic
+      case. It also proves
+      the formula for induced functions, which is not done here. The step from one time to the
+      next uses the same preimage identity as the proof here. The scopes differ: this statement
+      drops conservativity and sigma-finiteness by letting the return time be infinite; the
+      Isabelle entry covers induced functions.
+  - id: "https://github.com/zblore/csd-lean4/blob/5feb6fc8c7f3c0842218f08f0d6b736e1c65ad40/CsdLean4/Mathlib/Dynamics/Kac.lean"
+    relationship: "builds-on"
+    note: >-
+      My larger Lean project, where Kac's formula was added on 24 August 2026 (commit 1b15d3db):
+      the ergodic probability case, as a series. This repository ports that file to Lean
+      v4.35.0-rc3 and extends it with the general statement for any measure, the integral and
+      average forms, and the first-hitting-set proof.
+  - id: "https://prove2.me/theorems/d08379a7-654c-48e4-99e5-8d21df55e49e"
+    relationship: "independent"
+    note: >-
+      MarkovMixing.kac_lemma by Shuze Chen on Prove2Me (22 August 2026): Kac's lemma for
+      irreducible countable-state Markov chains with a stationary distribution, in Lean. A
+      different setting. Its public page shows the statement, not the proof, so the proof was not
+      checked here.
+
+status:
+  scope: >-
+    Kac's return-time formula for an arbitrary measure-preserving map of an arbitrary measure
+    space: the integral over A of the first return time equals the measure of the points that ever
+    meet A. When mu(A) is infinite both sides are infinite; the content is the case of finite
+    mu(A). For an ergodic map of a probability space and mu(A) > 0, the integral is 1 and the
+    average return time over A is 1 / mu(A). A second proof of the finite-measure case is in
+    Kac/Basic.lean but is not a compared statement. Not covered: Kac's formula for induced
+    functions, and return-time distributions or limit laws.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code drafting the Lean against Mathlib, building locally with Lake; AI-model
+        reviews afterwards.
+      cost:
+        wall_time: "about one day for this repository, after the original csd-lean4 file"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Directed in plain language: port the csd-lean4 file, strengthen it to match the Isabelle
+        statement, then drop the remaining hypotheses where the extended-valued return time
+        allows.
+  spend_usd: "subscription-based"
+  notes: >-
+    I drafted the Lean with Claude Code: the original csd-lean4 proof with Claude Opus 5; this
+    port and the general statement with Claude Opus 5.5. I directed the work and checked the
+    result.
+
+fidelity:
+  divergences: >-
+    Compared with Kac: the general statement assumes only measure preservation, with no
+    ergodicity, finiteness or conservativity, because a point that never returns has infinite
+    return time; the classical statement needs recurrence so that such points are null. The proof
+    uses preimages and first-hitting sets rather than the Kakutani tower. Compared with
+    Báez-Duarte: no invertibility or finite measure is assumed, and the right side is the measure
+    of the points that ever meet A rather than the smallest invariant set containing A (the two
+    agree up to null sets for invertible maps of a finite measure space).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Zayn Blore"
+    - "Claude Fable 5.1 (AI-model reviews commissioned by the author, 29 and 31 October 2026)"
+    - "OpenAI Astra (AI-model reviews commissioned by the author, 29 and 31 October 2026)"
+  notes: >-
+    The proof development has no sorry, admit or native_decide (the sorries in Challenge.lean are
+    Comparator's placeholders). It uses only propext, Classical.choice and Quot.sound, checked by
+    audit/Axioms.lean with #guard_msgs. Two AI-model reviews checked the mathematics, the proofs
+    and the Challenge/Solution match; both found that the statements were elaborated with a
+    different binder order from the Challenge, which was fixed. A second pair of reviews on
+    31 October 2026 ran Comparator's own comparison (compareAt) on Challenge and Solution in Lean,
+    found the three theorem types identical, and found no soundness problem; their wording fixes
+    were applied. The reviews are not published.
+
+alignment:
+  namespace: "Kac"
+  statements:
+    - source: "Kac's return-time formula, non-ergodic integral form, for any measure"
+      lean: "Kac.lintegral_returnTime"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Needs fewer hypotheses than the classical statement (no ergodicity, finiteness or
+        conservativity); see fidelity.
+    - source: "Kac's formula, ergodic probability case: the integral of the return time over A is 1"
+      lean: "Kac.lintegral_returnTime_eq_one"
+      module: "Solution"
+      status: "proved"
+    - source: "Kac's formula: the mean return time to A, starting in A, is 1 / mu(A)"
+      lean: "Kac.setLAverage_returnTime"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Thanks to the authors of Lean 4 and Mathlib, and to Sébastien Gouëzel, whose Isabelle
+  formalisation set the target for the general statement.
