@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "kac-lean"
+  name: "Kac's return-time formula for any measure-preserving map"
   description: >-
     A machine-checked proof of Kac's return-time formula. For a measure-preserving map f and a
     measurable set A, the integral over A of the first return time to A equals the measure of the
